@@ -27,8 +27,9 @@ Rails.application.configure do
 
   # Change to :null_store to avoid any caching.
   config.cache_store = :redis_cache_store, {
-  url: "redis://localhost:6379/1"
-}
+   url: "redis://localhost:6379/1"
+  }
+  config.action_cable.url = "ws://localhost:3000/cable"
 
   # Store uploaded files on the local file system (see config/storage.yml for options).
   config.active_storage.service = :local

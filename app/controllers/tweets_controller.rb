@@ -2,11 +2,14 @@ class TweetsController < ApplicationController
   before_action :authenticate_user!
 
   def create
-    current_user.tweets.create!(
+   @tweet = current_user.tweets.create!(
       tweet_params
     )
 
-    redirect_to root_path
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to root_path }
+    end
   end
 
   private

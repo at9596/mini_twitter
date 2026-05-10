@@ -1,0 +1,17 @@
+<%= turbo_stream.update "tweet_form" do %>
+  <%= form_with model: Tweet.new,
+      data: {
+        controller: "reset-form",
+        action: "turbo:submit-end->reset-form#reset"
+      } do |f| %>
+
+    <div class="bg-white p-4 rounded-xl shadow">
+      <%= f.text_area :body,
+          class: "w-full border rounded p-2",
+          placeholder: "What's happening?" %>
+
+      <%= f.submit "Tweet",
+          class: "mt-2 bg-black text-white px-4 py-2 rounded" %>
+    </div>
+  <% end %>
+<% end %>

@@ -5,6 +5,6 @@ class Tweet < ApplicationRecord
   private
 
   def fanout_tweet
-    FanoutTweetJob.perform_async(id)
+    FanoutTweetJob.perform_async(id,user_id)
   end
 end
